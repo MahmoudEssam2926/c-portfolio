@@ -1,302 +1,256 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My C++ Projects Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 60px;
-            animation: fadeInDown 0.8s ease;
-        }
-
-        .header h1 {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            letter-spacing: 2px;
-        }
-
-        .header p {
-            font-size: 1.3rem;
-            opacity: 0.95;
-            font-weight: 300;
-        }
-
-        .divider {
-            width: 100px;
-            height: 4px;
-            background: white;
-            margin: 20px auto;
-            border-radius: 2px;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            transition: all 0.4s ease;
-            animation: fadeInUp 0.8s ease backwards;
-            cursor: pointer;
-        }
-
-        .project-card:nth-child(1) { animation-delay: 0.1s; }
-        .project-card:nth-child(2) { animation-delay: 0.2s; }
-        .project-card:nth-child(3) { animation-delay: 0.3s; }
-
-        .project-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .project-icon {
-            width: 100%;
-            height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .project-card:nth-child(2) .project-icon {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-
-        .project-card:nth-child(3) .project-icon {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        .project-content {
-            padding: 30px;
-        }
-
-        .project-content h2 {
-            font-size: 1.8rem;
-            margin-bottom: 12px;
-            color: #333;
-        }
-
-        .project-content p {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
-            font-size: 0.95rem;
-        }
-
-        .project-btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .project-card:nth-child(2) .project-btn {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-
-        .project-card:nth-child(3) .project-btn {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        .project-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        .project-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            color: white;
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 2px solid rgba(255,255,255,0.2);
-            animation: fadeInUp 1.2s ease;
-        }
-
-        .footer p {
-            font-size: 1rem;
-            margin-bottom: 15px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .social-links a {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border-radius: 50%;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 1.3rem;
-        }
-
-        .social-links a:hover {
-            background: rgba(255,255,255,0.4);
-            transform: translateY(-5px);
-        }
-
-        /* Animations */
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2.5rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .project-content {
-                padding: 20px;
-            }
-
-            .project-content h2 {
-                font-size: 1.5rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud Essam | Projects Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#05061a;color:#eef0ff;min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.aurora{position:fixed;inset:-30%;z-index:-3;filter:blur(60px);
+ background:radial-gradient(35% 30% at 25% 30%,#5b2bff77,transparent),radial-gradient(30% 30% at 75% 25%,#00d4ff55,transparent),radial-gradient(35% 35% at 60% 75%,#ff2bb055,transparent);
+ animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(25deg) scale(1.15)}}
+.wrap{max-width:1400px;margin:auto;padding:30px 24px}
+header{text-align:center;padding:10px 0 50px}
+#globe{width:min(300px,70vw);aspect-ratio:1;display:block;margin:0 auto}
+h1{font-size:clamp(2.4rem,7vw,5.5rem);font-weight:900;line-height:1.05;letter-spacing:-1px;
+ background:linear-gradient(100deg,#fff 10%,#6ee7ff 30%,#a78bfa 50%,#ff6ec7 70%,#fff 90%);background-size:250% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;
+ filter:drop-shadow(0 6px 0 #1b1250) drop-shadow(0 12px 30px #7c4dff88)}
+@keyframes shine{to{background-position:-250% 0}}
+.sub{margin-top:18px;font:600 1.1rem ui-monospace,Consolas,monospace;color:#9fb4ff;min-height:1.6em}
+.sub::after{content:'▌';animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.card{display:block;perspective:900px;text-decoration:none;color:inherit;opacity:0;transform:translateY(60px) scale(.9);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.3)}
+.card.in{opacity:1;transform:none}
+.face{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;padding:18px 16px 22px;border-radius:24px;
+ transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s,box-shadow .3s;
+ background:radial-gradient(circle at var(--mx) var(--my),hsl(var(--h) 100% 70%/.28),transparent 55%),linear-gradient(160deg,#1a1d46e6,#0b0d26e6);
+ box-shadow:0 18px 40px #0008}
+.face::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+ background:conic-gradient(from var(--a),transparent 0 55%,hsl(var(--h) 100% 65%),#fff,hsl(var(--h) 100% 65%),transparent 95%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;pointer-events:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.card:hover .face,.card:focus-visible .face{box-shadow:0 30px 60px #000a,0 0 45px hsl(var(--h) 100% 60%/.55)}
+.top{display:flex;justify-content:space-between;width:100%;font:700 .75rem ui-monospace,Consolas,monospace;color:hsl(var(--h) 100% 78%);transform:translateZ(20px)}
+.tag{border:1px solid hsl(var(--h) 100% 70%/.5);border-radius:20px;padding:3px 10px}
+.num{opacity:.7;align-self:center}
+.orb{position:relative;width:110px;height:110px;margin:18px 0;display:grid;place-items:center;transform-style:preserve-3d;transform:translateZ(45px)}
+.orb::before{content:'';position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,hsl(var(--h) 95% 62%) 25%,hsl(var(--h) 80% 22%) 75%);box-shadow:0 14px 30px hsl(var(--h) 100% 50%/.5)}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid hsl(var(--h) 100% 75%/.6);border-top-color:transparent;animation:orbit 5s linear infinite}
+.r2{inset:-8px;animation-duration:8s;animation-direction:reverse;opacity:.6}
+@keyframes orbit{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
+.ico{position:relative;font-size:2.8rem;transform:translateZ(30px);animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 6px #0008)}
+@keyframes float{50%{translate:0 -8px}}
+.title{font-size:1.2rem;font-weight:800;transform:translateZ(35px)}
+.desc{margin:10px 0 20px;font-size:.88rem;line-height:1.6;color:#b9c0e8;transform:translateZ(18px)}
+.go{margin-top:auto;padding:11px 22px;border-radius:30px;font-weight:700;font-size:.92rem;color:#fff;transform:translateZ(40px);
+ background:linear-gradient(135deg,hsl(var(--h) 85% 52%),hsl(calc(var(--h) + 45) 85% 45%));box-shadow:0 5px 0 hsl(var(--h) 80% 25%),0 10px 20px #0007;text-shadow:0 1px 3px #0009}
+.go b{display:inline-block;transition:transform .2s}
+.card:hover .go b{transform:translateX(6px)}
+footer{text-align:center;margin-top:70px;padding-top:30px;border-top:1px solid #ffffff22;color:#aeb6e6}
+.social{display:flex;justify-content:center;gap:18px;margin-top:18px}
+.social a{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#ffffff14;border:1px solid #ffffff2e;font-size:1.4rem;text-decoration:none;box-shadow:0 6px 0 #0006;transition:transform .2s}
+.social a:hover,.social a:focus-visible{transform:translateY(-6px) rotate(8deg);background:#7c4dff66}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <h1>🚀 C++ Projects Portfolio</h1>
-            <div class="divider"></div>
-            <p>Explore My Amazing Projects</p>
-        </div>
-
-        <!-- Projects Grid -->
-        <div class="projects-grid">
-            <!-- Project 1: Gym Manager -->
-            <div class="project-card">
-                <div class="project-icon">💪</div>
-                <div class="project-content">
-                    <h2>Gym Manager System</h2>
-                    <p>A comprehensive management system for fitness centers. Track members, classes, and equipment with ease.</p>
-                    <a href="https://mahmoudessam2926.github.io/Gymnastics/" target="_blank" class="project-btn">
-                        Open Project →
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 2: SG Bank -->
-            <div class="project-card">
-                <div class="project-icon">🏦</div>
-                <div class="project-content">
-                    <h2>SG Bank System</h2>
-                    <p>A robust banking system with account management, transactions, and secure operations for financial management.</p>
-                    <a href="https://mahmoudessam2926.github.io/SGbank/" target="_blank" class="project-btn">
-                        Open Project →
-                    </a>
-                </div>
-            </div>
-
-            <!-- Project 3: C++ Runner -->
-            <div class="project-card">
-                <div class="project-icon">⚙️</div>
-                <div class="project-content">
-                    <h2>Alex Library System</h2>
-                    <p>A simple C++ system for managing library books with features like add, search, and borrow.</p>
-                    <a href="https://mahmoudessam2926.github.io/Library-System/" target="_blank" class="project-btn">
-                        Open Project →
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p>💻 Built with passion and C++ expertise</p>
-            <p style="font-size: 0.9rem; opacity: 0.9;">© 2026 Mahmoud Essam - All Rights Reserved</p>
-            <div class="social-links">
-                <a href="https://github.com/mahmoudessam2926" target="_blank" title="GitHub">
-                    👨‍💻
-                </a>
-                <a href="https://www.linkedin.com/in/mahmoud-essam-mahmoud-5b237a1b8?utm_source=share_via&utm_content=profile&utm_
-                medium=member_android"target="_blank" title="LinkedIn">
-                    🔗
-                </a>
-                <a href="mahmoedessam12@gmail.com"target="_blank" title="Email">
-                    📧
-                </a>
-            </div>
-        </div>
+<div class="aurora"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <h1>Mahmoud Essam</h1>
+    <p class="sub" id="type"></p>
+  </header>
+  <main class="grid">
+    <a class="card" href="https://mahmoudessam2926.github.io/Gymnastics/" target="_blank" rel="noopener" style="--h:265">
+      <span class="face">
+        <span class="top"><span class="tag">C++</span><span class="num">01</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">💪</span></span>
+        <span class="title">Gym Manager System</span>
+        <span class="desc">A comprehensive management system for fitness centers. Track members, classes, and equipment with ease.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/SGbank/" target="_blank" rel="noopener" style="--h:325">
+      <span class="face">
+        <span class="top"><span class="tag">C++</span><span class="num">02</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">🏦</span></span>
+        <span class="title">SG Bank System</span>
+        <span class="desc">A robust banking system with account management, transactions, and secure operations.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/Library-System/" target="_blank" rel="noopener" style="--h:205">
+      <span class="face">
+        <span class="top"><span class="tag">C++</span><span class="num">03</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">📚</span></span>
+        <span class="title">Alex Library System</span>
+        <span class="desc">A simple system for managing library books with add, search, and borrow.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/Personal-bank/" target="_blank" rel="noopener" style="--h:150">
+      <span class="face">
+        <span class="top"><span class="tag">Web</span><span class="num">04</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">💰</span></span>
+        <span class="title">Personal Bank</span>
+        <span class="desc">Manage your budget, expenses, savings, loans and installments in one place.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/land-calculation-in-feddans/" target="_blank" rel="noopener" style="--h:42">
+      <span class="face">
+        <span class="top"><span class="tag">GIS</span><span class="num">05</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">🌾</span></span>
+        <span class="title">Feddan Land Calculator</span>
+        <span class="desc">Convert between feddan, qirat, sahm and square meters, and check areas against DXF drawings.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/Guide-s-GIS-RS/" target="_blank" rel="noopener" style="--h:175">
+      <span class="face">
+        <span class="top"><span class="tag">GIS</span><span class="num">06</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">🗺️</span></span>
+        <span class="title">GIS &amp; RS Learning Guide</span>
+        <span class="desc">Courses, YouTube channels and a 90-day study plan for GIS and remote sensing.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/GIS-Utility-/" target="_blank" rel="noopener" style="--h:15">
+      <span class="face">
+        <span class="top"><span class="tag">GIS</span><span class="num">07</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">🌐</span></span>
+        <span class="title">GIS Network Engineering</span>
+        <span class="desc">Utility networks in GIS, FTTH design, loss calculations and fault management.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/qc/" target="_blank" rel="noopener" style="--h:230">
+      <span class="face">
+        <span class="top"><span class="tag">GIS</span><span class="num">08</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">✅</span></span>
+        <span class="title">GIS Quality Control</span>
+        <span class="desc">An overview of the GIS quality control team and its request workflow.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://mahmoudessam2926.github.io/courses/" target="_blank" rel="noopener" style="--h:55">
+      <span class="face">
+        <span class="top"><span class="tag">Learning</span><span class="num">09</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">🎓</span></span>
+        <span class="title">Courses &amp; Certificates</span>
+        <span class="desc">The courses I have completed and my certificates.</span>
+        <span class="go">Open Project <b>→</b></span>
+      </span>
+    </a>
+    <a class="card" href="https://github.com/mahmoudessam2926" target="_blank" rel="noopener" style="--h:290">
+      <span class="face">
+        <span class="top"><span class="tag">Code</span><span class="num">10</span></span>
+        <span class="orb"><span class="ring"></span><span class="ring r2"></span><span class="ico">👨‍💻</span></span>
+        <span class="title">More on GitHub</span>
+        <span class="desc">Browse my repositories and source code on my GitHub profile.</span>
+        <span class="go">Open GitHub <b>→</b></span>
+      </span>
+    </a>
+  </main>
+  <footer>
+    <p>💻 Built with passion: C++,html,css,js and GIS rules </p>
+    <p>© 2027 Mahmoud Essam - All Rights Reserved</p>
+    <div class="social">
+      <a href="https://github.com/mahmoudessam2926" target="_blank" rel="noopener" title="GitHub">👨‍💻</a>
+      <a href="https://www.linkedin.com/in/mahmoud-essam-mahmoud-5b237a1b8?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener" title="LinkedIn">🔗</a>
+      <a href="mailto:mahmoedessam12@gmail.com" title="Email">📧</a>
     </div>
+  </footer>
+</div>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// خلفية: نجوم + تضاريس 3D بتتحرك
+const bg = document.getElementById('bg'), x = bg.getContext('2d');
+let W, H, mouse = 0;
+function size(){ const d=Math.min(devicePixelRatio,2); W=innerWidth; H=innerHeight; bg.width=W*d; bg.height=H*d; x.setTransform(d,0,0,d,0,0); }
+addEventListener('resize', size); size();
+addEventListener('pointermove', e => mouse = e.clientX / W - .5);
+const stars = Array.from({length:140}, () => [Math.random(), Math.random(), Math.random()*1.6+.3, Math.random()*6]);
+const height = (a,b) => Math.sin(a*.55)*Math.cos(b*.4)*1.3 + Math.sin(a*.23+b*.31)*1.7;
+function scene(t){
+  x.clearRect(0,0,W,H);
+  for(const [sx,sy,r,p] of stars){ x.globalAlpha=.35+.35*Math.sin(t*2+p); x.fillStyle='#fff'; x.fillRect(sx*W, sy*H, r, r); }
+  const cols=W<620?16:30, rows=22, speed=t*1.4, shift=speed%1, base=Math.floor(speed), pts=[];
+  for(let j=0;j<rows;j++){
+    const z = j - shift + 2, s = Math.max(W,700)/(z*1.6), row=[];
+    for(let i=0;i<=cols;i++){
+      const wx=(i-cols/2)*.9, h=height(i, j+base);
+      row.push([W/2 + (wx - mouse*2)*s*.55, H*.55 + (3.2 - h*.8)*s*.3]);
+    }
+    pts.push(row);
+  }
+  for(let j=rows-1;j>=0;j--){
+    x.globalAlpha=Math.max(0,1-j/rows)*.6; x.strokeStyle=`hsl(${190+j*6},100%,65%)`; x.lineWidth=1;
+    x.beginPath();
+    pts[j].forEach((p,i)=> i ? x.lineTo(...p) : x.moveTo(...p));
+    if(j<rows-1) pts[j].forEach((p,i)=>{ x.moveTo(...p); x.lineTo(...pts[j+1][i]); });
+    x.stroke();
+  }
+  x.globalAlpha=1;
+}
+
+// كرة أرضية 3D
+const gc = document.getElementById('globe'), g = gc.getContext('2d');
+gc.width = gc.height = 600;
+const dots = Array.from({length:700}, (_,i) => { const y=1-2*(i+.5)/700, r=Math.sqrt(1-y*y), a=i*2.39996; return [Math.cos(a)*r, y, Math.sin(a)*r]; });
+function rot([px,py,pz], a){ const X=px*Math.cos(a)+pz*Math.sin(a), Z=pz*Math.cos(a)-px*Math.sin(a), c=Math.cos(.4), s=Math.sin(.4); return [X, py*c-Z*s, py*s+Z*c]; }
+function globe(t){
+  g.clearRect(0,0,600,600);
+  const glow=g.createRadialGradient(300,300,40,300,300,290); glow.addColorStop(0,'#6d3bff66'); glow.addColorStop(1,'transparent');
+  g.fillStyle=glow; g.fillRect(0,0,600,600);
+  for(const d of dots){ const [X,Y,Z]=rot(d,t*.4), k=(Z+1)/2; g.fillStyle=`hsla(${190+Y*90},100%,70%,${.12+k*.88})`; g.beginPath(); g.arc(300+X*200, 300+Y*200, 1+k*2.8, 0, 7); g.fill(); }
+  // أقمار صناعية
+  [[245,1,.35,'#ff6ec7'],[275,-.7,-.5,'#6ee7ff']].forEach(([R,v,tilt,col])=>{
+    g.save(); g.translate(300,300); g.rotate(tilt); g.strokeStyle=col+'66'; g.lineWidth=2;
+    g.beginPath(); g.ellipse(0,0,R,R*.32,0,0,7); g.stroke();
+    g.fillStyle=col; g.shadowColor=col; g.shadowBlur=22; g.beginPath(); g.arc(Math.cos(t*v)*R, Math.sin(t*v)*R*.32, 8, 0, 7); g.fill(); g.restore();
+  });
+}
+function loop(ms){ const t=ms/1000; scene(t); if(scrollY<600) globe(t); if(!still) requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+if(still) addEventListener('resize', () => scene(0));
+
+// كتابة متحركة
+const words=['Geo Ai','GIS Projects','Web Apps'], el=document.getElementById('type');
+let w=0,n=0,dir=1;
+(function type(){
+  if(still){ el.textContent=words.join(' · '); return; }
+  n+=dir; el.textContent='> '+words[w].slice(0,n);
+  let wait=dir>0?90:45;
+  if(n===words[w].length){ dir=-1; wait=1500; } else if(n===0){ dir=1; w=(w+1)%words.length; }
+  setTimeout(type,wait);
+})();
+
+// ظهور الكروت وميلانها مع الماوس
+const cards=[...document.querySelectorAll('.card')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.style.transitionDelay=(cards.indexOf(e.target)%5)*.09+'s'; e.target.classList.add('in'); setTimeout(()=>e.target.style.transitionDelay='0s',1200); io.unobserve(e.target); } }),{threshold:.1});
+cards.forEach(c=>{
+  io.observe(c);
+  const f=c.querySelector('.face');
+  c.addEventListener('pointermove',e=>{
+    if(still || e.pointerType==='touch') return;
+    const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+    f.style.setProperty('--ry',(px-.5)*22+'deg'); f.style.setProperty('--rx',(.5-py)*18+'deg');
+    f.style.setProperty('--mx',px*100+'%'); f.style.setProperty('--my',py*100+'%');
+  });
+  c.addEventListener('pointerleave',()=>{ f.style.setProperty('--rx','0deg'); f.style.setProperty('--ry','0deg'); });
+});
+</script>
 </body>
 </html>
